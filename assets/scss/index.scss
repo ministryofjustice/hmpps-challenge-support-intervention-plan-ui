@@ -1,11 +1,10 @@
 $app-page-width: 1170px;
 
-@use "@ministryofjustice/frontend/moj/all" as * with (
-  $moj-assets-path: "/assets/",
-  $moj-page-width: $app-page-width
+@use "govuk-frontend/dist/govuk/index" with (
+  $govuk-global-styles: true,
+  $govuk-page-width: $app-page-width
 );
-@use "govuk-frontend/dist/govuk/index" as *;
-@use "govuk-frontend/dist/govuk/core/global-styles.mixin" as govuk-global-styles;
+@use "@ministryofjustice/frontend/moj/all" as *;
 
 @use './components/card';
 @use './components/horizontal-search-form';
@@ -18,5 +17,3 @@ $app-page-width: 1170px;
 
 @import 'node_modules/@ministryofjustice/hmpps-connect-dps-components/dist/assets/footer';
 @import 'node_modules/@ministryofjustice/hmpps-connect-dps-components/dist/assets/header-bar';
-
-@include govuk-global-styles.govuk-global-styles;
