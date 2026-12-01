@@ -66,7 +66,6 @@ jobs:
         with:
           name: npm_integration_test_artifacts_${{ matrix.shard }}
           path: |
-            integration_tests/videos/
             integration_tests/screenshots/
             coverage/
             test_results/
