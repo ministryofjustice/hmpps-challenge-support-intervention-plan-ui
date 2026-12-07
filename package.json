@@ -77,7 +77,7 @@
     "@microsoft/applicationinsights-web": "^3.4.6",
     "@ministryofjustice/frontend": "^12.0.1",
     "@ministryofjustice/hmpps-auth-clients": "^3.1.0",
-    "@ministryofjustice/hmpps-azure-telemetry": "2.0.0-beta.1",
+    "@ministryofjustice/hmpps-azure-telemetry": "2.0.0",
     "@ministryofjustice/hmpps-connect-dps-components": "^6.4.2",
     "@ministryofjustice/hmpps-monitoring": "^2.2.0",
     "@ministryofjustice/hmpps-prison-permissions-lib": "^5.3.1",
@@ -175,7 +175,7 @@
     "qs": "^6.17.1",
     "moment": "^2.31.0",
     "cross-spawn@^7": "^7.1.0",
-    "@opentelemetry/core": "3.1.0"
+    "@opentelemetry/core": "3.1.1"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
