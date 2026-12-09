@@ -173,8 +173,6 @@
       "typescript": "$typescript"
     },
     "qs": "^6.17.1",
-    "moment": "^2.31.0",
-    "cross-spawn@^7": "^7.1.0",
     "@opentelemetry/core": "3.1.1"
   },
   "allowScripts": {
