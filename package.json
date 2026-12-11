@@ -72,10 +72,10 @@
     ]
   },
   "dependencies": {
-    "@aws-sdk/client-sqs": "^3.1184.0",
+    "@aws-sdk/client-sqs": "^3.1185.0",
     "@microsoft/applicationinsights-clickanalytics-js": "^3.4.6",
     "@microsoft/applicationinsights-web": "^3.4.6",
-    "@ministryofjustice/frontend": "^12.0.1",
+    "@ministryofjustice/frontend": "^12.0.2",
     "@ministryofjustice/hmpps-auth-clients": "^3.1.0",
     "@ministryofjustice/hmpps-azure-telemetry": "2.0.0",
     "@ministryofjustice/hmpps-connect-dps-components": "^6.4.2",
@@ -135,7 +135,7 @@
     "@types/supertest": "^7.2.1",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "audit-ci": "^7.1.0",
+    "audit-ci": "^7.1.1",
     "aws-sdk-client-mock": "^4.1.0",
     "axe-core": "4.14.1",
     "chai": "^6.3.0",
