@@ -173,7 +173,7 @@
       "typescript": "$typescript"
     },
     "qs": "^6.17.1",
-    "@opentelemetry/core": "3.1.1"
+    "@opentelemetry/core": "3.1.2"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
