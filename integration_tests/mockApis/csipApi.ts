@@ -859,6 +859,13 @@ const stubSuggestedCaseNotes = () => {
         type: 'Negative Behaviour / Incentive Warning',
         annotatedCaseNote:
           'Prisoner became agitated following a <span class="annotation-type">verbal altercation</span> with another prisoner.',
+        amendments: [
+          {
+            createdAt: '2026-08-05T16:45:00Z',
+            authorName: 'Caseworker Smith',
+            annotatedText: 'Follow-up note text.',
+          },
+        ],
       },
     ],
   })

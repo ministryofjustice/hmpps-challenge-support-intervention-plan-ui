@@ -23,6 +23,7 @@ export type SuggestedCaseNoteResponseItem = {
 
 export type SuggestedCaseNoteAmendment = {
   createdAt: string
+  authorName?: string
   annotatedText: string
 }
 
