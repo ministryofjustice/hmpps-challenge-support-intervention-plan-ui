@@ -4,7 +4,7 @@ const setUpBackToTop = () => {
   if (!link || !heading) return
 
   const updateVisibility = () => {
-    link.hidden = heading.getBoundingClientRect().top >= 0 && document.activeElement !== link
+    link.hidden = heading.getBoundingClientRect().bottom > 0 && document.activeElement !== link
   }
 
   link.classList.add('suggested-case-notes__back-to-top--floating')
