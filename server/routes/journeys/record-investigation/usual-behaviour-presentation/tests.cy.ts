@@ -106,6 +106,26 @@ context('test /record-investigation/usual-behaviour-presentation', () => {
     cy.url().should('to.match', /\/usual-behaviour-presentation$/)
 
     cy.get('[data-qa="suggested-case-notes-empty-message"]').should('not.exist')
+    cy.get('[data-qa="suggested-case-notes-results-summary"]').should('have.text', '1 result going back to 24 May 2026')
+    cy.get('[data-qa="suggested-case-notes-card"]').should('contain.text', 'By Caseworker Smith')
+  })
+
+  it('shows a floating back to top link after scrolling past the suggested notes heading', () => {
+    cy.viewport(1280, 600)
+    cy.task('stubSuggestedCaseNotesLong')
+    navigateToTestPage()
+
+    cy.get('[data-qa="suggested-case-notes-back-to-top"]').should('not.be.visible')
+    cy.get('[data-qa="suggested-case-notes-card"]').scrollIntoView()
+    cy.window().then(win => win.scrollBy(0, 250))
+    cy.get('[data-qa="suggested-case-notes-back-to-top"]')
+      .should('be.visible')
+      .and('have.css', 'position', 'fixed')
+      .and('have.attr', 'href', '#suggested-case-notes-heading')
+      .click()
+    cy.location('hash').should('equal', '#suggested-case-notes-heading')
+    cy.get('#suggested-case-notes-heading').should('be.focused')
+    cy.get('[data-qa="suggested-case-notes-back-to-top"]').should('not.be.visible')
   })
 
   context('when toggling highlights', () => {

@@ -155,6 +155,30 @@ $case-note-highlight-border: #ffb266;
     display: none;
   }
 
+  &__back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: govuk-spacing(1);
+    padding: govuk-spacing(2);
+    border: 1px solid govuk-colour('black', $variant: 'tint-80');
+    border-radius: 2px;
+    background: govuk-colour('white');
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    font-size: 16px;
+    line-height: 20px;
+
+    &--floating {
+      position: fixed;
+      bottom: govuk-spacing(6);
+      left: max(10px, calc((100vw - 960px) / 2 - 150px));
+      z-index: 10;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
   .case-note-card {
     border-color: $case-note-border;
     box-shadow: none;
@@ -232,7 +256,6 @@ $case-note-highlight-border: #ffb266;
     }
 
     &__amendments {
-      margin-left: govuk-spacing(8);
       padding-top: govuk-spacing(4);
       border-top: 1px solid govuk-colour('mid-grey');
     }
@@ -284,10 +307,6 @@ $case-note-highlight-border: #ffb266;
       &__type {
         margin-left: 0;
         white-space: normal;
-      }
-
-      &__amendments {
-        margin-left: govuk-spacing(4);
       }
     }
   }

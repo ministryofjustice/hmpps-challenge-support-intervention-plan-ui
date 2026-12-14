@@ -18,7 +18,7 @@ export type SuggestedCaseNotesWidgetCard = {
   createdBy?: string
   location?: string
   type?: string
-  amendments: { createdAt: string; textFragments: SuggestedCaseNoteTextFragment[] }[]
+  amendments: { createdAt: string; authorName?: string; textFragments: SuggestedCaseNoteTextFragment[] }[]
   sortKeys: SuggestedCaseNotesSortKeys
 }
 
@@ -36,6 +36,7 @@ export type SuggestedCaseNotesWidgetModel = {
   feedbackLinkHref: string
   emptyStateMessage: string
   notes: SuggestedCaseNotesWidgetCard[]
+  oldestNoteCreatedAt?: string
   highlightToggleHref?: string
   highlightToggleText?: string
   sortField: string
@@ -115,6 +116,7 @@ export const buildSuggestedCaseNotesWidgetModel = ({
       textFragments: buildTextFragments(item.annotatedCaseNote),
       amendments: (item.amendments ?? []).map(amendment => ({
         createdAt: amendment.createdAt,
+        ...(amendment.authorName ? { authorName: amendment.authorName } : {}),
         textFragments: buildTextFragments(amendment.annotatedText),
       })),
       sortKeys: buildSortKeys(item.createdAt, item.amendments ?? []),
@@ -129,6 +131,14 @@ export const buildSuggestedCaseNotesWidgetModel = ({
     }
   })
 
+  const oldestNoteCreatedAt = notes
+    .map(note => ({ createdAt: note.createdAt, timestamp: toTimestamp(note.createdAt) }))
+    .filter(
+      (note): note is { createdAt: string; timestamp: number } =>
+        note.createdAt !== undefined && note.timestamp !== undefined,
+    )
+    .sort((first, second) => first.timestamp - second.timestamp)[0]?.createdAt
+
   return {
     behaviourType: response.behaviourType,
     showHighlighting,
@@ -136,5 +146,6 @@ export const buildSuggestedCaseNotesWidgetModel = ({
     sortField: response.sortField,
     emptyStateMessage: 'No suggested case notes are available for this record right now.',
     notes,
+    ...(oldestNoteCreatedAt ? { oldestNoteCreatedAt } : {}),
   }
 }

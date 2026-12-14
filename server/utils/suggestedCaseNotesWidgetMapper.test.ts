@@ -100,6 +100,7 @@ describe('buildSuggestedCaseNotesWidgetModel', () => {
         amendments: [
           {
             createdAt: '2026-08-05T16:45:00Z',
+            authorName: 'Caseworker Smith',
             annotatedText: 'Amended <mark>positive behaviour</mark>',
           },
         ],
@@ -117,6 +118,7 @@ describe('buildSuggestedCaseNotesWidgetModel', () => {
       amendments: [
         {
           createdAt: '2026-08-05T16:45:00Z',
+          authorName: 'Caseworker Smith',
           textFragments: [
             { text: 'Amended ', highlighted: false },
             { text: 'positive behaviour', highlighted: true },
@@ -167,5 +169,32 @@ describe('buildSuggestedCaseNotesWidgetModel', () => {
       { createdDate: Date.parse('2026-05-24T09:00:00Z'), lastAmendedDate: Date.parse('2026-05-24T09:00:00Z') },
       {},
     ])
+  })
+
+  it('uses the earliest valid note creation date for the result summary', () => {
+    const response = buildResponse()
+    response.suggestedCaseNotes = [
+      {
+        relevance: 'high',
+        caseNoteId: 'newer',
+        createdAt: '2026-05-24T09:00:00Z',
+        annotatedCaseNote: 'Newer note',
+      },
+      {
+        relevance: 'high',
+        caseNoteId: 'older',
+        createdAt: '2026-03-29T17:00:00Z',
+        annotatedCaseNote: 'Older note',
+      },
+      {
+        relevance: 'high',
+        caseNoteId: 'undated',
+        annotatedCaseNote: 'Undated note',
+      },
+    ]
+
+    const result = buildSuggestedCaseNotesWidgetModel({ response, feedbackLinkHref: '#' })
+
+    expect(result.oldestNoteCreatedAt).toBe('2026-03-29T17:00:00Z')
   })
 })

@@ -2,7 +2,7 @@ import path from 'path'
 import nunjucks from 'nunjucks'
 import config from '../../../config'
 import SuggestedCaseNotesService from '../../../services/suggestedCaseNotes/suggestedCaseNotesService'
-import { formatDateLongMonthWith24HourTime } from '../../../utils/datetimeUtils'
+import { formatDateLongMonthConcise, formatDateLongMonthWith24HourTime } from '../../../utils/datetimeUtils'
 import { firstNameSpaceLastName } from '../../../utils/miniProfileUtils'
 import { loadSuggestedCaseNotesWidget } from './suggestedCaseNotesWidget'
 
@@ -16,7 +16,15 @@ const responseFixture = {
     {
       relevance: 'high' as const,
       caseNoteId: '1',
+      createdAt: '2026-05-24T09:00:00Z',
       annotatedCaseNote: 'Before <span data="1">highlight</span> after',
+      amendments: [
+        {
+          createdAt: '2026-08-05T16:45:00Z',
+          authorName: 'Caseworker Smith',
+          annotatedText: 'Amended note text',
+        },
+      ],
     },
   ],
 }
@@ -83,6 +91,7 @@ describe('loadSuggestedCaseNotesWidget', () => {
         new nunjucks.FileSystemLoader(path.resolve(__dirname, '../../../views')),
         { autoescape: true },
       )
+      templates.addFilter('formatDisplayDate', formatDateLongMonthConcise)
       templates.addFilter('formatDisplayDateWith24HourTime', formatDateLongMonthWith24HourTime)
       templates.addFilter('firstNameSpaceLastName', firstNameSpaceLastName)
       const html = templates.renderString(
@@ -95,6 +104,11 @@ describe('loadSuggestedCaseNotesWidget', () => {
       expect(html).toContain('This feature is new and being tested.')
       expect(html).toContain('Report a problem (opens in a new tab)')
       expect(html).toContain('data-qa="suggested-case-notes-widget"')
+      if (!apiFailure) {
+        expect(html).toContain('1 result going back to 24 May 2026')
+        expect(html).toContain('By Caseworker Smith')
+        expect(html).toContain('href="#suggested-case-notes-heading"')
+      }
 
       // the feedback paragraph must appear after the "AI tool has identified..." subheading
       const subheadingIndex = html.indexOf('An AI tool has identified')
