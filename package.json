@@ -135,7 +135,7 @@
     "@types/supertest": "^7.2.1",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
-    "audit-ci": "^7.1.1",
+    "audit-ci": "^8.0.1",
     "aws-sdk-client-mock": "^4.1.0",
     "axe-core": "4.14.1",
     "chai": "^6.3.0",
